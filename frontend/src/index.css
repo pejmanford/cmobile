@@ -1,0 +1,184 @@
+/* ===== متغیرهای رنگی نئومورفیسم ===== */
+:root {
+  --bg: #e4e9f2;
+  --shadow-light: #ffffff;
+  --shadow-dark: #b9c2d6;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --accent: #3451d1;
+  --accent-dark: #2a41a8;
+  --danger: #b42318;
+  --success: #15693a;
+  --star: #e0a100;
+  --radius: 20px;
+  --font: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.8;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--accent-dark);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ===== سطح برجسته و فرورفته ===== */
+.neu-raised {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+}
+
+.neu-inset {
+  background: var(--bg);
+  border-radius: var(--radius);
+  box-shadow: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+}
+
+/* ===== دکمه‌ها ===== */
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.neu-btn:hover {
+  transform: translateY(-2px);
+  color: var(--text);
+}
+.neu-btn:active {
+  transform: translateY(0);
+  box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+}
+.neu-btn:focus-visible,
+.neu-input:focus-visible,
+.neu-select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.neu-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.neu-btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.neu-btn-primary:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}
+.neu-btn-primary:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.35), inset -3px -3px 6px rgba(255, 255, 255, 0.15);
+}
+
+.neu-btn-icon {
+  padding: 0.5rem 0.8rem;
+  color: var(--danger);
+}
+
+/* ===== فیلدهای فرم ===== */
+.neu-input,
+.neu-select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+}
+.neu-input::placeholder {
+  color: #6b7280;
+}
+.neu-select {
+  cursor: pointer;
+}
+.neu-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+
+/* ===== پیام‌ها ===== */
+.neu-message {
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+  font-weight: 500;
+}
+.neu-message.danger {
+  color: var(--danger);
+}
+.neu-message.success {
+  color: var(--success);
+}
+
+.neu-message.warning {
+  color: #8a5300;
+}
+
+/* چک‌باکس نئومورفیسم */
+.neu-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.neu-check input {
+  appearance: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  flex: none;
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+  display: grid;
+  place-content: center;
+}
+.neu-check input::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+.neu-check input:checked::before {
+  transform: scale(1);
+}
+.neu-check input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

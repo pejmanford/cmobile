@@ -1,0 +1,22 @@
+# وابستگی‌ها
+node_modules/
+
+# فایل‌های محیطی (رازها را در گیت نگذارید؛ نمونه در backend/.env.example است)
+.env
+.env.local
+.env.*.local
+
+# خروجی build
+dist/
+
+# تصاویر آپلودشده در پنل مدیریت (پوشه خودش در ریپو می‌ماند)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# فایل‌های سیستمی و ویرایشگر
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
