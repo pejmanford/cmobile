@@ -34,15 +34,27 @@
   gap: 1rem;
 }
 .brand {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  color: var(--accent);
-  direction: ltr;
-  display: inline-block;
+  display: inline-flex;
+  flex-shrink: 0;
 }
-.brand:hover {
-  color: var(--accent-dark);
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  direction: ltr;
+}
+.logo img {
+  display: block;
+  width: 68px;
+  height: auto;
+}
+.logo img + img {
+  width: 86px;
+}
+.logo-stacked {
+  display: block;
+  width: 170px;
+  height: auto;
 }
 .search-form {
   flex: 1 1 260px;
@@ -293,8 +305,8 @@
 }
 .hero-slide {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
   align-items: center;
   animation: fade-in 0.5s ease;
 }
@@ -308,12 +320,17 @@
   margin-bottom: 1.2rem;
 }
 .hero-image {
-  padding: 1rem;
-  max-width: 300px;
+  padding: 0.7rem;
+  max-width: 460px;
+  width: 100%;
   justify-self: center;
 }
 .hero-image img {
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: 16px;
 }
 .hero-controls {
@@ -1008,6 +1025,10 @@
   margin: 0 auto;
   padding: 2rem;
 }
+.form-logo {
+  width: 150px;
+  margin: 0 auto 1rem;
+}
 .form-group {
   margin-bottom: 1.2rem;
 }
@@ -1062,7 +1083,10 @@
   grid-template-columns: 1fr 1.4fr;
 }
 .product-carousel .hero-image {
-  max-width: 240px;
+  max-width: 260px;
+}
+.product-carousel .hero-image img {
+  aspect-ratio: 1;
 }
 .carousel-actions {
   display: flex;
@@ -1104,9 +1128,10 @@
 @media (max-width: 767.98px) {
   .hero-slide {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
   .hero-image {
-    max-width: 200px;
+    max-width: 340px;
     order: -1;
   }
   .site-header {

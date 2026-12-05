@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Message from "../components/Message";
+import Logo from "../components/Logo";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { getErrorMessage } from "../utils/format";
 
@@ -29,6 +30,7 @@ function ForgotPasswordScreen() {
 
   return (
     <div className="form-card neu-raised">
+      <Logo stacked className="form-logo" />
       <h1 className="h3 mb-3">بازیابی رمز عبور</h1>
       <p className="muted-text">ایمیل حساب خود را وارد کنید تا لینک تعیین رمز جدید ساخته شود.</p>
 

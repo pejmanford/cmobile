@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Logo from "./Logo";
 
 function Footer() {
   const year = new Date().toLocaleDateString("fa-IR", { year: "numeric" });
@@ -8,7 +9,9 @@ function Footer() {
       <div className="container">
         <div className="row g-4">
           <div className="col-md-4">
-            <div className="brand mb-2">Cmobile</div>
+            <Link to="/" className="brand mb-3">
+              <Logo stacked />
+            </Link>
             <p className="footer-text">
               فروشگاه اینترنتی موبایل، کنسول‌های بازی، دسته و لوازم جانبی گیمینگ با ضمانت اصالت کالا.
             </p>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import Message from "../components/Message";
+import Logo from "../components/Logo";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { getErrorMessage } from "../utils/format";
 
@@ -40,6 +41,7 @@ function ResetPasswordScreen() {
 
   return (
     <div className="form-card neu-raised">
+      <Logo stacked className="form-logo" />
       <h1 className="h3 mb-4">تعیین رمز عبور جدید</h1>
 
       {error && (

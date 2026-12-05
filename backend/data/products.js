@@ -4,7 +4,7 @@ const specs = (...pairs) => pairs.map(([key, value]) => ({ key, value }));
 const products = [
   {
     name: "گوشی موبایل سامسونگ Galaxy S24 Ultra ظرفیت ۲۵۶ گیگابایت",
-    image: "/images/phone.svg",
+    image: "/images/products/galaxy-s24-ultra.jpg",
     brand: "Samsung",
     category: "موبایل",
     description: "پرچمدار سامسونگ با قاب تیتانیومی، قلم S Pen و دوربین ۲۰۰ مگاپیکسلی؛ مناسب کسانی که بهترین را می‌خواهند.",
@@ -20,7 +20,7 @@ const products = [
   },
   {
     name: "گوشی موبایل سامسونگ Galaxy A55 ظرفیت ۲۵۶ گیگابایت",
-    image: "/images/phone.svg",
+    image: "/images/products/galaxy-a55.jpg",
     brand: "Samsung",
     category: "موبایل",
     description: "نمایشگر Super AMOLED ۶.۶ اینچی، دوربین اصلی ۵۰ مگاپیکسلی و باتری ۵۰۰۰ میلی‌آمپرساعتی؛ گزینه‌ای متعادل برای استفاده روزمره.",
@@ -33,7 +33,7 @@ const products = [
   },
   {
     name: "گوشی موبایل شیائومی Redmi Note 13 ظرفیت ۱۲۸ گیگابایت",
-    image: "/images/phone.svg",
+    image: "/images/products/redmi-note-13.jpg",
     brand: "Xiaomi",
     category: "موبایل",
     description: "نمایشگر AMOLED با نرخ تازه‌سازی ۱۲۰ هرتز، دوربین ۱۰۸ مگاپیکسلی و شارژ سریع ۳۳ واتی با قیمتی اقتصادی.",
@@ -49,7 +49,7 @@ const products = [
   },
   {
     name: "گوشی موبایل اپل iPhone 15 ظرفیت ۱۲۸ گیگابایت",
-    image: "/images/phone.svg",
+    image: "/images/products/iphone-15.jpg",
     brand: "Apple",
     category: "موبایل",
     description: "تراشه A16 Bionic، دوربین اصلی ۴۸ مگاپیکسلی و پورت USB-C؛ پرچمدار اپل با عملکرد پایدار.",
@@ -62,7 +62,7 @@ const products = [
   },
   {
     name: "کنسول بازی سونی پلی استیشن ۵ مدل Slim",
-    image: "/images/console.svg",
+    image: "/images/products/ps5-slim.jpg",
     brand: "Sony",
     category: "کنسول بازی",
     description: "کنسول نسل نهم سونی با حافظه SSD سریع، خروجی 4K و پشتیبانی از ری‌تریسینگ. همراه با یک دسته DualSense.",
@@ -78,7 +78,7 @@ const products = [
   },
   {
     name: "کنسول بازی سونی پلی استیشن ۴ مدل Slim ظرفیت ۵۰۰ گیگابایت",
-    image: "/images/console.svg",
+    image: "/images/products/ps4-slim.jpg",
     brand: "Sony",
     category: "کنسول بازی",
     description: "کتابخانه بزرگی از بازی‌ها و قیمت مناسب؛ انتخابی کلاسیک برای شروع دنیای پلی استیشن.",
@@ -91,7 +91,7 @@ const products = [
   },
   {
     name: "کنسول بازی مایکروسافت Xbox Series S",
-    image: "/images/console.svg",
+    image: "/images/products/xbox-series-s.jpg",
     brand: "Microsoft",
     category: "کنسول بازی",
     description: "کوچک‌ترین ایکس‌باکس نسل جدید با پشتیبانی از Game Pass و بازی‌های دیجیتال.",
@@ -104,7 +104,7 @@ const products = [
   },
   {
     name: "کنسول بازی نینتندو Switch مدل OLED",
-    image: "/images/console.svg",
+    image: "/images/products/switch-oled.jpg",
     brand: "Nintendo",
     category: "کنسول بازی",
     description: "کنسول قابل‌حمل با نمایشگر OLED هفت اینچی؛ هم روی تلویزیون و هم در دست.",
@@ -117,7 +117,7 @@ const products = [
   },
   {
     name: "دسته بازی پلی استیشن ۵ مدل DualSense",
-    image: "/images/controller.svg",
+    image: "/images/products/dualsense.jpg",
     brand: "Sony",
     category: "دسته بازی",
     description: "بازخورد لمسی پیشرفته، تریگرهای تطبیقی و میکروفون داخلی برای تجربه‌ای واقعی‌تر.",
@@ -133,7 +133,7 @@ const products = [
   },
   {
     name: "دسته بازی پلی استیشن ۴ مدل DualShock 4",
-    image: "/images/controller.svg",
+    image: "/images/products/dualshock-4.jpg",
     brand: "Sony",
     category: "دسته بازی",
     description: "دسته اورجینال پلی استیشن ۴ با تاچ‌پد و نوار نوری، سازگار با کامپیوتر و موبایل.",
@@ -146,7 +146,7 @@ const products = [
   },
   {
     name: "بازی God of War Ragnarök برای PS5",
-    image: "/images/game.svg",
+    image: "/images/products/god-of-war-ragnarok.jpg",
     brand: "Sony",
     category: "بازی",
     description: "ادامه حماسه کریتوس و آترئوس در سرزمین‌های نُرس؛ یکی از بهترین بازی‌های ماجرایی نسل.",
@@ -159,7 +159,7 @@ const products = [
   },
   {
     name: "بازی EA Sports FC 25 برای PS5",
-    image: "/images/game.svg",
+    image: "/images/products/ea-fc-25.jpg",
     brand: "EA",
     category: "بازی",
     description: "جدیدترین نسخه بازی فوتبال با لیگ‌ها و بازیکنان به‌روز و حالت‌های آنلاین.",
@@ -172,7 +172,7 @@ const products = [
   },
   {
     name: "هدست گیمینگ بی‌سیم با میکروفون حذف نویز",
-    image: "/images/accessory.svg",
+    image: "/images/products/gaming-headset.jpg",
     brand: "HyperSound",
     category: "لوازم جانبی",
     description: "صدای فراگیر، باتری ۳۰ ساعته و بالشتک‌های نرم برای ساعت‌ها بازی بدون خستگی.",
@@ -185,7 +185,7 @@ const products = [
   },
   {
     name: "شارژر سریع دیواری ۶۵ وات دو پورت",
-    image: "/images/accessory.svg",
+    image: "/images/products/charger-65w.jpg",
     brand: "Anker",
     category: "لوازم جانبی",
     description: "شارژ سریع همزمان گوشی و لپ‌تاپ با دو پورت USB-C و محافظ در برابر اضافه‌ولتاژ.",
@@ -201,7 +201,7 @@ const products = [
   },
   {
     name: "پاوربانک ۲۰۰۰۰ میلی‌آمپرساعت شارژ سریع",
-    image: "/images/accessory.svg",
+    image: "/images/products/power-bank.jpg",
     brand: "Baseus",
     category: "لوازم جانبی",
     description: "ظرفیت بالا با خروجی ۲۲.۵ واتی و نمایشگر دیجیتال درصد شارژ.",
@@ -214,7 +214,7 @@ const products = [
   },
   {
     name: "موس گیمینگ Logitech G502 HERO",
-    image: "/images/accessory.svg",
+    image: "/images/products/g502-mouse.jpg",
     brand: "Logitech",
     category: "لوازم جانبی",
     description: "سنسور HERO با دقت ۲۵۶۰۰ DPI، وزنه‌های قابل تنظیم و ۱۱ دکمه قابل برنامه‌ریزی.",
@@ -227,7 +227,7 @@ const products = [
   },
   {
     name: "کیبورد مکانیکی Redragon Kumara",
-    image: "/images/accessory.svg",
+    image: "/images/products/kumara-keyboard.jpg",
     brand: "Redragon",
     category: "لوازم جانبی",
     description: "کیبورد مکانیکی فشرده با سوئیچ آبی، نورپردازی RGB و بدنه مقاوم.",

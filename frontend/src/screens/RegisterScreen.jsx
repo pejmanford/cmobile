@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import Message from "../components/Message";
+import Logo from "../components/Logo";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { setCredentials } from "../slices/authSlice";
 import { getErrorMessage, toEnDigits } from "../utils/format";
@@ -65,6 +66,7 @@ function RegisterScreen() {
 
   return (
     <div className="form-card neu-raised">
+      <Logo stacked className="form-logo" />
       <h1 className="h3 mb-4">ثبت‌نام</h1>
 
       {error && (

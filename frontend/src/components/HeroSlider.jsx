@@ -8,21 +8,21 @@ const slides = [
     text: "کنسول، دسته و بازی‌های اورجینال با ضمانت اصالت و ارسال سریع.",
     cta: "مشاهده کنسول‌ها",
     to: "/products?category=" + encodeURIComponent("کنسول بازی"),
-    image: "/images/console.svg",
+    image: "/images/hero/playstation.jpg",
   },
   {
     title: "جدیدترین گوشی‌های موبایل",
     text: "از میان‌رده‌های اقتصادی تا پرچمدارها؛ با قیمت رقابتی و گارانتی معتبر.",
     cta: "مشاهده موبایل‌ها",
     to: "/products?category=" + encodeURIComponent("موبایل"),
-    image: "/images/phone.svg",
+    image: "/images/hero/phones.jpg",
   },
   {
     title: "تخفیف‌های ویژه لوازم جانبی",
     text: "هدست، شارژر، پاوربانک و تجهیزات گیمینگ با تخفیف.",
     cta: "مشاهده تخفیف‌ها",
     to: "/products?onSale=true",
-    image: "/images/accessory.svg",
+    image: "/images/hero/accessories.jpg",
   },
 ];
 
@@ -42,7 +42,7 @@ function HeroSlider() {
           </Link>
         </div>
         <div className="hero-image neu-inset">
-          <img src={slide.image} alt="" />
+          <img src={slide.image} alt="" width={1000} height={750} />
         </div>
       </div>
 

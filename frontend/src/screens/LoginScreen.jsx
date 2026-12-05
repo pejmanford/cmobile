@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import Message from "../components/Message";
+import Logo from "../components/Logo";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import { setCredentials } from "../slices/authSlice";
 import { getErrorMessage } from "../utils/format";
@@ -40,6 +41,7 @@ function LoginScreen() {
 
   return (
     <div className="form-card neu-raised">
+      <Logo stacked className="form-logo" />
       <h1 className="h3 mb-4">ورود به حساب کاربری</h1>
 
       {error && (

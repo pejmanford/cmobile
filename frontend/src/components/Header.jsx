@@ -7,6 +7,7 @@ import { resetCart } from "../slices/cartSlice";
 import { openCart } from "../slices/uiSlice";
 import { faNumber } from "../utils/format";
 import { CartIcon, HeartIcon, SearchIcon, UserIcon } from "./Icons";
+import Logo from "./Logo";
 
 function Header() {
   const [keyword, setKeyword] = useState("");
@@ -68,7 +69,7 @@ function Header() {
     <header className="site-header neu-raised">
       <div className="header-inner">
         <Link to="/" className="brand">
-          Cmobile
+          <Logo />
         </Link>
 
         <form className="search-form" onSubmit={searchHandler} role="search">
