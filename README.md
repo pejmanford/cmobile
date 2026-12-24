@@ -93,6 +93,7 @@ npm run dev
 | `JWT_SECRET`     | –                                         | کلید امضای توکن؛ قبل از انتشار عوض کنید   |
 | `CLIENT_URL`     | `http://localhost:5173`                   | آدرس سایت برای ساخت لینک بازیابی رمز      |
 | `TIMEZONE_OFFSET`| `+03:30`                                  | اختیاری؛ منطقه‌ی زمانی نمودار داشبورد      |
+| `COOKIE_SECURE`  | در `production`: `true`                   | اختیاری؛ برای اجرا روی `http://IP` بدون HTTPS مقدار `false` بگذارید |
 
 ### حالت production
 
@@ -100,6 +101,8 @@ npm run dev
 npm run build
 NODE_ENV=production npm start     # سایت و API روی http://localhost:5000
 ```
+
+در حالت production کوکی ورود فقط روی HTTPS ست می‌شود؛ اگر سایت را بدون دامنه و HTTPS اجرا می‌کنید (مثلاً `http://IP:5000`)، در `.env` مقدار `COOKIE_SECURE=false` بگذارید وگرنه ورود و ثبت‌نام کار نمی‌کند.
 
 ## ساختار پروژه
 
@@ -166,7 +169,7 @@ NODE_ENV=production npm start     # سایت و API روی http://localhost:5000
 - بازیابی رمز عبور ایمیل نمی‌فرستد؛ لینک در کنسول سرور چاپ می‌شود (در حالت توسعه روی خود صفحه هم نمایش داده می‌شود).
 - قیمت‌ها و موجودی همیشه در سرور محاسبه و بررسی می‌شوند؛ کم‌شدن موجودی اتمیک است و در صورت خطا برگشت داده می‌شود.
 - تصاویر آپلودشده در `backend/uploads` ذخیره می‌شوند و در گیت tracking نمی‌شوند.
-- قبل از انتشار واقعی: `JWT_SECRET` را عوض کنید و `NODE_ENV=production` بگذارید.
+- قبل از انتشار واقعی: `JWT_SECRET` را عوض کنید و `NODE_ENV=production` بگذارید؛ بهتر است سایت پشت HTTPS باشد (بدون HTTPS برای کارکرد ورود `COOKIE_SECURE=false` لازم است).
 
 ## رفع خطاهای رایج
 
