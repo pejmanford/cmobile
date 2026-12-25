@@ -38,6 +38,12 @@ export const SearchIcon = (props) => (
   </svg>
 );
 
+export const MenuIcon = (props) => (
+  <svg {...base} {...props}>
+    <path d="M4 6h16M4 12h16M4 18h16" />
+  </svg>
+);
+
 export const TrashIcon = (props) => (
   <svg {...base} {...props}>
     <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />

@@ -1124,6 +1124,181 @@
   }
 }
 
+/* ===================== منوی موبایل و جستجوی موبایل ===================== */
+/* عناصری که فقط در موبایل دیده می‌شوند (در مدیا کوئری موبایل روشن می‌شوند) */
+.mobile-only {
+  display: none;
+}
+
+.mobile-menu {
+  width: min(320px, 82vw);
+}
+.mobile-menu-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.3rem;
+}
+.mobile-menu-body a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.mobile-menu-body a svg {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.mobile-menu-body a:hover,
+.mobile-menu-body a.active {
+  background: rgba(52, 81, 209, 0.1);
+  color: var(--accent);
+}
+.mobile-menu-body a.sale-link,
+.mobile-menu-body a.sale-link svg {
+  color: var(--danger);
+}
+
+/* نوار جستجویی که مثل نوتیفیکیشن از بالای صفحه باز می‌شود */
+.mobile-search-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+.mobile-search-layer.open {
+  pointer-events: auto;
+}
+.mobile-search-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 40, 60, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
+}
+.mobile-search-layer.open .mobile-search-backdrop {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease;
+}
+.mobile-search-panel {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline: 0.5rem;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 0.75rem;
+  border-radius: 20px;
+  background: var(--bg);
+  box-shadow: 0 20px 44px rgba(30, 40, 60, 0.3), 8px 8px 18px var(--shadow-dark),
+    -8px -8px 18px var(--shadow-light);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-120%);
+  transition: transform 0.28s ease, opacity 0.2s ease, visibility 0s 0.28s;
+}
+.mobile-search-layer.open .mobile-search-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+.mobile-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+}
+.mobile-search-form .mobile-search-icon {
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.mobile-search-form .neu-input {
+  flex: 1;
+  padding-inline-start: 2.4rem;
+  padding-block: 0.55rem;
+}
+.mobile-search-form .neu-btn {
+  flex-shrink: 0;
+  padding: 0.5rem 0.6rem;
+}
+.mobile-search-results {
+  margin-top: 0.6rem;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.mobile-search-hint {
+  margin: 0.35rem 0.4rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.suggest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.suggest-list li + li {
+  margin-top: 0.3rem;
+}
+.suggest-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 14px;
+  color: var(--text);
+}
+.suggest-item:hover,
+.suggest-item:focus-visible {
+  background: rgba(52, 81, 209, 0.08);
+  color: var(--text);
+}
+.suggest-item img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.suggest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.suggest-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.suggest-info .product-price {
+  font-size: 0.9rem;
+}
+.suggest-all {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.5rem 0.3rem;
+  border-top: 1px solid rgba(120, 130, 155, 0.3);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--accent);
+}
+
 /* ===================== موبایل و تبلت ===================== */
 @media (max-width: 767.98px) {
   .hero-slide {
@@ -1134,59 +1309,71 @@
     max-width: 340px;
     order: -1;
   }
-  /* هدر موبایل: ردیف اول لوگو + دکمه‌ها، ردیف دوم جستجو، ردیف سوم دسته‌بندی‌ها */
+  /* هدر موبایل: لوگو و آیکون‌ها در یک ردیف (از راست: لوگو، همبرگری، حساب کاربری، سبد، علاقه‌مندی، جستجو)؛
+     دسته‌بندی‌ها در منوی کشویی و جستجو در نوار بازشو هستند */
   .site-header {
     margin: 0.4rem;
-    padding: 0.55rem 0.7rem 0.35rem;
+    padding: 0.45rem 0.55rem;
     border-radius: 18px;
   }
   .header-inner {
-    gap: 0.5rem;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
   }
-  .logo {
-    gap: 0.4rem;
+  .mobile-only {
+    display: inline-flex;
   }
-  .logo img {
-    width: 46px;
+  .brand {
+    order: 1;
   }
-  .logo img + img {
-    width: 58px;
+  .nav-menu {
+    order: 2;
   }
   .header-nav {
-    margin-inline-start: auto;
-    gap: 0.4rem;
+    order: 3;
+    margin-inline-start: 0;
+    gap: 0.3rem;
   }
-  .header-nav .neu-btn {
-    padding: 0.45rem 0.65rem;
+  /* ترتیب آیکون‌های سمت راست هدر در موبایل: ادمک، سبد خرید، علاقه‌مندی‌ها، جستجو */
+  .nav-user {
+    order: 1;
+  }
+  .nav-cart {
+    order: 2;
+  }
+  .nav-wishlist {
+    order: 3;
+  }
+  .nav-search {
+    order: 4;
+  }
+  .logo {
+    gap: 0.35rem;
+  }
+  .logo img {
+    width: 36px;
+  }
+  .logo img + img {
+    width: 46px;
+  }
+  .nav-label {
+    display: none;
+  }
+  .header-nav .neu-btn,
+  .header-inner > .nav-menu {
+    padding: 0.45rem 0.5rem;
     font-size: 0.85rem;
   }
   .header-nav .icon-btn {
-    padding: 0.5rem 0.6rem;
+    padding: 0.45rem 0.5rem;
   }
-  .search-form {
-    order: 3;
-    flex: 1 1 100%;
-    max-width: none;
-    gap: 0.4rem;
+  .user-dropdown {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
   }
-  .search-form .neu-input {
-    padding: 0.5rem 0.85rem;
-    font-size: 0.9rem;
-  }
-  .search-form .neu-btn {
-    padding: 0.45rem 0.75rem;
-  }
+  .search-form,
   .category-nav {
-    gap: 1rem;
-    margin-top: 0.45rem;
-    padding-bottom: 0.1rem;
-    scrollbar-width: none;
-  }
-  .category-nav::-webkit-scrollbar {
     display: none;
-  }
-  .category-nav a {
-    font-size: 0.9rem;
   }
   .drawer-actions {
     grid-template-columns: 1fr;
@@ -1229,20 +1416,10 @@
     font-weight: 700;
   }
 }
-@media (max-width: 380px) {
-  /* گوشی‌های خیلی باریک: کوچک‌تر کردن لوگو و دکمه‌ها تا ردیف اول سرریز نکند */
-  .logo img {
-    width: 40px;
-  }
+@media (max-width: 340px) {
+  /* گوشی‌های خیلی باریک: فقط نشان لوگو بماند تا ردیف هدر سرریز نکند */
   .logo img + img {
-    width: 50px;
-  }
-  .header-nav .neu-btn {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.8rem;
-  }
-  .header-nav .icon-btn {
-    padding: 0.45rem 0.5rem;
+    display: none;
   }
 }
 @media (max-width: 576px) {
