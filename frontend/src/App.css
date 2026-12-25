@@ -1134,12 +1134,59 @@
     max-width: 340px;
     order: -1;
   }
+  /* هدر موبایل: ردیف اول لوگو + دکمه‌ها، ردیف دوم جستجو، ردیف سوم دسته‌بندی‌ها */
   .site-header {
     margin: 0.4rem;
-    padding: 0.7rem 0.8rem 0.4rem;
+    padding: 0.55rem 0.7rem 0.35rem;
+    border-radius: 18px;
+  }
+  .header-inner {
+    gap: 0.5rem;
+  }
+  .logo {
+    gap: 0.4rem;
+  }
+  .logo img {
+    width: 46px;
+  }
+  .logo img + img {
+    width: 58px;
   }
   .header-nav {
-    margin-inline-start: 0;
+    margin-inline-start: auto;
+    gap: 0.4rem;
+  }
+  .header-nav .neu-btn {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.85rem;
+  }
+  .header-nav .icon-btn {
+    padding: 0.5rem 0.6rem;
+  }
+  .search-form {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: none;
+    gap: 0.4rem;
+  }
+  .search-form .neu-input {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+  }
+  .search-form .neu-btn {
+    padding: 0.45rem 0.75rem;
+  }
+  .category-nav {
+    gap: 1rem;
+    margin-top: 0.45rem;
+    padding-bottom: 0.1rem;
+    scrollbar-width: none;
+  }
+  .category-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .category-nav a {
+    font-size: 0.9rem;
   }
   .drawer-actions {
     grid-template-columns: 1fr;
@@ -1180,6 +1227,22 @@
     content: attr(data-label);
     color: var(--muted);
     font-weight: 700;
+  }
+}
+@media (max-width: 380px) {
+  /* گوشی‌های خیلی باریک: کوچک‌تر کردن لوگو و دکمه‌ها تا ردیف اول سرریز نکند */
+  .logo img {
+    width: 40px;
+  }
+  .logo img + img {
+    width: 50px;
+  }
+  .header-nav .neu-btn {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+  }
+  .header-nav .icon-btn {
+    padding: 0.45rem 0.5rem;
   }
 }
 @media (max-width: 576px) {
